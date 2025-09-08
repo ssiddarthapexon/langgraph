@@ -1,0 +1,5 @@
+Run this command in your frontend folder to install react-markdown:
+
+npm install react-markdown
+
+This is required for the UI update below.

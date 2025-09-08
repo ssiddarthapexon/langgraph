@@ -1,0 +1,9 @@
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+:root { color-scheme: dark; }
+body {
+  background: #0b0b12;      /* fallback if canvas hasn’t painted yet */
+  color: #e8e8ea;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
