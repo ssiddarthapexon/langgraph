@@ -4,7 +4,9 @@ import React, { useState } from "react";
 import DarkVeil from "./DarkVeil";
 import DecryptedText from "./DecryptedText";
 import ShinyText from "./ShinyText";
-// import ReactMarkdown from "react-markdown";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import styles from "./markdown-styles.module.css";
 
 const API = "http://127.0.0.1:8000"; // change if needed
 
@@ -24,6 +26,8 @@ export default function App() {
   const [preview, setPreview] = useState(null);
   const [roadmap, setRoadmap] = useState(null);
   const [stateBlob, setStateBlob] = useState(null);
+
+  // Markdown rendering for output
 
   function resetOutputs() {
     setAnswer(null);
@@ -285,9 +289,13 @@ export default function App() {
             <p style={{ fontSize: 12, color: "#aaa", marginBottom: 8 }}>
               Agent: <b>{agent}</b>
             </p>
-            <div style={{ whiteSpace: "pre-wrap", lineHeight: 1.5, color: "#fff", fontFamily: "monospace", overflowX: "auto" }}>
-              {answer}
-            </div>
+            {typeof answer === 'string' && answer.trim() ? (
+              <div className={styles.markdownContent}>
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>{answer}</ReactMarkdown>
+              </div>
+            ) : (
+              <div style={{ color: '#fff' }}>{answer ? String(answer) : 'No answer available.'}</div>
+            )}
           </div>
         )}
 
@@ -309,9 +317,13 @@ export default function App() {
             <p style={{ fontSize: 12, color: "#aaa", marginBottom: 8 }}>
               Career Preview
             </p>
-            <div style={{ whiteSpace: "pre-wrap", lineHeight: 1.5, color: "#fff", fontFamily: "monospace", overflowX: "auto" }}>
-              {preview}
-            </div>
+            {typeof preview === 'string' && preview.trim() ? (
+              <div className={styles.markdownContent}>
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>{preview}</ReactMarkdown>
+              </div>
+            ) : (
+              <div style={{ color: '#fff' }}>{preview ? String(preview) : 'No preview available.'}</div>
+            )}
 
             {/* Feedback box + actions */}
             <div style={{ marginTop: 12, display: "flex", gap: 10, flexWrap: "wrap" }}>
@@ -382,9 +394,13 @@ export default function App() {
             <p style={{ fontSize: 12, color: "#aaa", marginBottom: 8 }}>
               Final Roadmap
             </p>
-            <div style={{ whiteSpace: "pre-wrap", lineHeight: 1.5, color: "#fff", fontFamily: "monospace", overflowX: "auto" }}>
-              {roadmap}
-            </div>
+            {typeof roadmap === 'string' && roadmap.trim() ? (
+              <div className={styles.markdownContent}>
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>{roadmap}</ReactMarkdown>
+              </div>
+            ) : (
+              <div style={{ color: '#fff' }}>{roadmap ? String(roadmap) : 'No roadmap available.'}</div>
+            )}
           </div>
         )}
       </div>

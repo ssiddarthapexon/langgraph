@@ -1,10 +1,12 @@
 # server_combined.py
+
 from typing import Optional, Dict, Any
 import os, re
 from pydantic import BaseModel, Field
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
+from langchain_openai import ChatOpenAI
 
 # Graph B: career/HITL orchestrator
 from orchestrator_graph import build_orchestrator_graph

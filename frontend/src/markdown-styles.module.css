@@ -1,0 +1,49 @@
+/* markdown-styles.module.css */
+.markdownContent table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: 100%;
+  margin: 1rem 0;
+  border: 1px solid #444;
+  background: #181820;
+  color: #e8e8ea;
+}
+
+.markdownContent th,
+.markdownContent td {
+  padding: 12px 15px;
+  border: 1px solid #444;
+  text-align: left;
+  background: #22223a;
+  color: #e8e8ea;
+}
+
+.markdownContent th {
+  background-color: #23233a;
+  font-weight: 600;
+  color: #e8e8ea;
+}
+
+.markdownContent tbody tr:nth-child(even) {
+  background-color: #20202a;
+}
+
+.markdownContent tbody tr:hover {
+  background-color: #2a2a3a;
+}
+
+.markdownContent table {
+  overflow-x: auto;
+  display: block;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .markdownContent table {
+    font-size: 14px;
+  }
+  .markdownContent th,
+  .markdownContent td {
+    padding: 8px 12px;
+  }
+}
